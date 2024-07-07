@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+
+h1, h2, h3 {
+  font-family: "League Spartan", sans-serif;
+}
+
+p, a {
+  font-family: "Poppins", sans-serif;
+}
+
+button {
+
+}
