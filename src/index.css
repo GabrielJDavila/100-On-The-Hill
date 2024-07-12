@@ -8,13 +8,21 @@
 
 
 h1, h2, h3 {
-  font-family: "League Spartan", sans-serif;
+  font-family: "Inter", sans-serif;
+  font-weight: bold;
 }
 
 p, a {
-  font-family: "Poppins", sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 button {
 
+}
+
+.hero-section {
+  background-image: url("./src/assets/img_fullgroup.JPG");
+  width: 100%;
+  height: 100%;
+  margin-top: 1000px;
 }

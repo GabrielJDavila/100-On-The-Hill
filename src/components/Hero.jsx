@@ -1,19 +1,19 @@
 import hothvid from "../assets/hothvid.MOV"
+import Nav from "./Nav"
+import { useState, useEffect } from "react"
 
 export default function Hero() {
+    const[year, setYear] = useState(new Date().getFullYear())
+
     return (
-        <div className="">
-            <div className="relative flex items-center text-center">
-            <div className="w-screen h-full bg-black opacity-40 absolute z-10"></div>
-            <div className="absolute top-0 right-0 left-0 bottom-0 m-auto text-center items-center flex flex-col justify-center z-20">
-                <img src="../src/assets/2.png" className="w-40"/>
-                <h1 className="text-3xl text-white">Help us give back to families fighting in the NICU.</h1>
-                {/* <a className="text-white bg-blue-400 p-3 rounded-xl mt-4">Register / Donate now</a> */}
+        <div className="w-full h-96">
+            <div className="bg-hero-background w-full h-full bg-center bg-cover flex justify-center">
+                <div className="bg-gradient-to-t from-blue-800 to-blue-400 flex flex-col justify-center items-center text-center w-full h-22 mt-auto">
+                    <p className="p-2 rounded text-2xl text-white font-bold mt-auto w-full text-center pt-4">Help families fighting in the NICU.</p>
+                    <p className="w-full text-white pb-4 font-bold text-xl">August 24th, {year}</p>
+                </div>
+                
             </div>
-            {/* <video src={hothvid} autoPlay loop muted type="video/quicktime" className="w-screen m-0 p-0 h-full"/> */}
-            <img src="../src/assets/img_fullgroup.JPG" alt="picture of large group at the bottom of a hill." className="w-screen h-full"/>
-            </div>
-            
         </div>
     )
 }
