@@ -4,6 +4,8 @@
 
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 
@@ -20,9 +22,3 @@ button {
 
 }
 
-.hero-section {
-  background-image: url("./src/assets/img_fullgroup.JPG");
-  width: 100%;
-  height: 100%;
-  margin-top: 1000px;
-}

@@ -31,8 +31,8 @@ export default function Nav() {
             <img src="../src/assets/1.png" className="w-20 mr-auto z-10"/>
             {/* <img src="../src/assets/100sOnTheHillLogo.png" className="w-24 mr-auto"/> */}
             <div className={`flex items-center gap-2 rounded-full text-white ${!showNavbarBG ? "bg-blue-400" : ""} ease-in-out duration-200 py-2 px-4 z-10`}>
-            <p className="">Menu</p>
-            <Bars3Icon className="w-4 ml-left"/>
+            {/* <p className="">Menu</p> */}
+            <Bars3Icon className="w-8 ml-left"/>
             
             </div>
         </nav>

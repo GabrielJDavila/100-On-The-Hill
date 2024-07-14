@@ -5,7 +5,7 @@ import HomePage from "./components/Home"
 function App() {
 
   return (
-    <div className="w-screen">
+    <div className="overflow-hidden">
       <Nav />
       <HomePage />
     </div>

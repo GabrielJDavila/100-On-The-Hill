@@ -1,9 +1,9 @@
 
 export default function About() {
     return (
-        <section className="flex flex-col justify-center text-center mt-4">
-            <div className="py-8 px-4">
-                <h2 className="text-2xl mb-12">What It Is</h2>
+        <section className="flex flex-col justify-center text-center">
+            <div className="py-14 px-4">
+                <h2 className="text-xl md:text-3xl mb-12 after:border-b-2 after:border-blue-400">What It Is</h2>
                 <p>Lorem ipsum nemo vir est qui mundum, not reddat meliorum. Fir rolium Plus Ultra. 
                     Lorem ipsum nemo vir est qui mundum, not reddat meliorum. Fir rolium Plus Ultra.
                 </p>
@@ -18,8 +18,8 @@ export default function About() {
 
                 <img src="../src/assets/img_running1.jpg" className="rounded w-full h-full my-4" />
             </div>
-            <div className="bg-neutral-200 py-8 px-4">
-                <h2 className="text-2xl">How it Helps</h2>
+            <div className="bg-neutral-200 py-14 px-4">
+                <h2 className="text-xl md:text-3xl">How it Helps</h2>
                 <img src="../src/assets/jacksonchancelogo (1).png" className="w-44 my-8 mx-auto"/>
                 <p>Lorem ipsum nemo vir est qui mundum, not reddat meliorum. Fir rolium Plus Ultra. 
                 Lorem ipsum nemo vir est qui mundum, not reddat meliorum. Fir rolium Plus Ultra.</p>
