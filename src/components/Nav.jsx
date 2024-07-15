@@ -1,20 +1,26 @@
-import { Bars3Icon, ChevronDownIcon } from "@heroicons/react/24/solid"
+import { Bars3Icon, ChevronDownIcon, XMarkIcon } from "@heroicons/react/24/solid"
 import { useState, useEffect } from "react"
+import { Link } from "react-router-dom"
 
 export default function Nav() {
     const [showNavbarBG, setShowNavbarBG] = useState(true)
     const [lastScrollY, setLastScrollY] = useState(0)
+    const [showMenu, setShowMenu] = useState(false)
 
     const handleScroll = () => {
         const currentScrollY = window.scrollY
         if(currentScrollY > lastScrollY && currentScrollY > 50) {
             setShowNavbarBG(false)
+            setShowMenu(false)
         } else {
             setShowNavbarBG(true)
         }
         setLastScrollY(currentScrollY)
     }
 
+    const handleClick = () => {
+        setShowMenu(prev => !prev)
+    }
     useEffect(() => {
         window.addEventListener("scroll", handleScroll)
 
@@ -23,18 +29,28 @@ export default function Nav() {
         })
     }, [lastScrollY])
 
-    console.log(showNavbarBG, lastScrollY)
     return (
-        <nav className={`fixed top-0 z-30 w-full ${showNavbarBG ? "bg-blue-400" : ""} ${!showNavbarBG ? "opacity-0" : "opacity-100"} ease-in-out duration-200 flex justify-between p-4 items-center`}>
-            {/* <div className={`absolute w-full h-full bg-black top-0 right-0 left-0 ease-in-out duration-200`}></div> */}
-            {/* <img src="../src/assets/New H4 Logo.png" className="w-12"/> */}
-            <img src="../src/assets/1.png" className="w-20 mr-auto z-10"/>
-            {/* <img src="../src/assets/100sOnTheHillLogo.png" className="w-24 mr-auto"/> */}
+        <nav className={`fixed top-0 z-30 w-full ${showNavbarBG ? "bg-sky-800" : ""} ${!showNavbarBG ? "opacity-0" : "opacity-100"} ease-in-out duration-200 flex justify-between py-2 px-4 items-center`}>
+            <img src="../src/assets/1.png" className="w-16 mr-auto z-10"/>
             <div className={`flex items-center gap-2 rounded-full text-white ${!showNavbarBG ? "bg-blue-400" : ""} ease-in-out duration-200 py-2 px-4 z-10`}>
-            {/* <p className="">Menu</p> */}
-            <Bars3Icon className="w-8 ml-left"/>
-            
+                {
+                showMenu ?
+                <XMarkIcon onClick={handleClick} className="w-8 ml-left" />
+                :
+                <Bars3Icon onClick={handleClick} className="w-8 ml-left"/>
+                }
             </div>
+            {
+            showMenu &&
+            <ul className="absolute top-20 left-0 right-0 bg-sky-900 w-full text-center p-4 text-white ease-in-out duration-200">
+                <li className="p-2"><a>About</a></li>
+                <li className="p-2"><a>Location</a></li>
+                <Link to="SignUp">
+                    <li className="text-blue-300 border-2 rounded p-2 border-blue-300">Register</li>
+                </Link>
+                
+            </ul>
+            }
         </nav>
     )
 }
