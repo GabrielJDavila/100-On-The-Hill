@@ -6,14 +6,18 @@ export default function SignUp() {
         firstname: "",
         lastname: "",
         email: "",
-        selectOption: ""
+        selectOption: "",
+        newTeamName: "",
+        chosenTeam: "",
+        searchQuery: "",
+        freeAgent: false
     })
+    // const [searchQuery, setSearchQuery] = useState({
+    //     query: ""
+    // })
+    const [teams, setTeams] = useState({})
 
-    const [searchQuery, setSearchQuery] = useState({
-        query: ""
-    })
-
-    console.log(searchQuery)
+    console.log(formData)
     function handleChange(name, value) {
         setFormData(prev => ({
             ...prev,
@@ -21,16 +25,17 @@ export default function SignUp() {
         }))
     }
 
-    function handleSearchChange(name, value) {
-        setSearchQuery(prev => ({
-            ...prev,
-            [name]: value
-        }))
-    }
+    // function handleSearchChange(name, value) {
+    //     setSearchQuery(prev => ({
+    //         ...prev,
+    //         [name]: value
+    //     }))
+    // }
+
     return (
         <div className="mt-32 p-4 text-center">
             <h1>100 on The Hill Sign Up Form</h1>
-            <form className="border-2 flex flex-col p-4 gap-12">
+            <form className="border-2 flex flex-col p-4 gap-12 mt-12">
                 <div className="flex flex-col gap-8">
                     <legend>Personal Info</legend>
                     <div className="flex flex-col gap-4 w-3/4 m-auto">
@@ -41,6 +46,7 @@ export default function SignUp() {
                             value={formData.firstname}
                             placeholder="first name"
                             className="border-2 rounded p-2 focus:shadow-inner"
+                            required
                         />
                         <input
                             type="text"
@@ -49,6 +55,7 @@ export default function SignUp() {
                             value={formData.lastname}
                             placeholder="last name"
                             className="border-2 rounded p-2 focus:shadow-inner"
+                            required
                         />
                         <input
                             type="email"
@@ -57,12 +64,14 @@ export default function SignUp() {
                             value={formData.email}
                             placeholder="email"
                             className="border-2 rounded p-2 focus:shadow-inner"
+                            required
                         />
 
                         <select
                             name="selectOption"
                             onChange={e => handleChange(e.target.name, e.target.value)}
                             className="border-2 rounded p-2 focus:shadow-inner"
+                            required
                         >
                             <option>--- Select ---</option>
                             <option value="create">Create a team</option>
@@ -74,29 +83,40 @@ export default function SignUp() {
 
                 {formData.selectOption === "join" &&
                 <div className="flex flex-col gap-8 w-3/4 m-auto">
-                    <legend>Join a Team</legend>
+                    <legend className="text-left">Join a Team</legend>
                     <select className="border-2 rounded p-2 focus:shadow-inner">
-                        <option></option>
+                        <option>-- select --</option>
                     </select>
                     <p>Or</p>
-                    <div className="flex flex-row relative">
-                        <input
-                            type="text"
-                            name="query"
-                            onChange={e => handleSearchChange(e.target.name, e.target.value)}
-                            value={searchQuery.query}
-                            className="border-2 rounded p-2 focus:shadow-inner w-full"
-                        ></input>
-                        <MagnifyingGlassIcon className="w-6 absolute top-3 right-3 text-neutral-400"/>
+                    <div className="flex flex-col gap-4">
+                        <label className="text-left">Search by team member name</label>
+                        <div className="relative">
+                            <input
+                                type="text"
+                                name="searchQuery"
+                                onChange={e => handleChange(e.target.name, e.target.value)}
+                                value={formData.searchQuery}
+                                className="border-2 rounded p-2 focus:shadow-inner w-full"
+                            />
+                            <MagnifyingGlassIcon className="w-6 absolute top-3 right-3 text-neutral-400"/>
+                        </div>
                     </div>
                     
                 </div>
                 }
                 {formData.selectOption === "create" &&
                 <div className="flex flex-col gap-8 w-3/4 m-auto">
-                    <legend></legend>
+                    <legend>Create a Team</legend>
+                    <input
+                        type="text"
+                        name="newTeamName"
+                        className="border-2 rounded p-2 focus:shadow-inner"
+                        placeholder="team name"
+                        required
+                    />
                 </div>
                 }
+                <button className="bg-blue-400 text-white p-2 w-20 m-auto rounded shadow-md active:shadow-inner active:bg-blue-600">Submit</button>
             </form>
         </div>
     )
