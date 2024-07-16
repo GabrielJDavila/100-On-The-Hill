@@ -1,3 +1,22 @@
+
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  getDoc,
+  addDoc,
+  deleteDoc,
+  setDoc,
+  doc,
+  query,
+  updateDoc,
+  where,
+  serverTimestamp,
+  orderBy,
+  Timestamp,
+  limit
+} from "firebase/firestore"
+
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
 // TODO: Add SDKs for Firebase products that you want to use
@@ -15,3 +34,24 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
+const db = getFirestore(app)
+export const auth = getAuth()
+
+// Initialize firestore references
+export const existingCatsCollection = collection(db, "existingCategories")
+export const categoriesCollection = collection(db, "categories")
+export const currentWorkoutList = collection(db, "currentWorkoutList")
+export const usersInDB = collection(db, "users")
+export const currentUserLoggedIn = collection(db, "currentUser")
+
+export async function registerAttendeeWithNewTeam(firstname, lastname, email, newTeamName) {
+
+}
+
+export async function registerAttendeeWithExistingTeam(firstname, lastname, email, teamOrSearchedName) {
+
+}
+
+export async function registerAsFreeAgent(firstname, lastname, email) {
+
+}

@@ -12,9 +12,6 @@ export default function SignUp() {
         searchQuery: "",
         freeAgent: false
     })
-    // const [searchQuery, setSearchQuery] = useState({
-    //     query: ""
-    // })
     const [teams, setTeams] = useState({})
 
     console.log(formData)
@@ -110,6 +107,8 @@ export default function SignUp() {
                     <input
                         type="text"
                         name="newTeamName"
+                        onChange={e => handleChange(e.target.name, e.target.value)}
+                        value={formData.newTeamName}
                         className="border-2 rounded p-2 focus:shadow-inner"
                         placeholder="team name"
                         required
