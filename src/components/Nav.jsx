@@ -31,7 +31,10 @@ export default function Nav() {
 
     return (
         <nav className={`fixed top-0 z-30 w-full ${showNavbarBG ? "bg-sky-800" : ""} ${!showNavbarBG ? "opacity-0" : "opacity-100"} ease-in-out duration-200 flex justify-between py-2 px-4 items-center`}>
-            <img src="../src/assets/1.png" className="w-16 mr-auto z-10"/>
+            <Link to="/">
+                <img src="../src/assets/1.png" className="w-16 mr-auto z-10"/>
+            </Link>
+            
             <div className={`flex items-center gap-2 rounded-full text-white ${!showNavbarBG ? "bg-blue-400" : ""} ease-in-out duration-200 py-2 px-4 z-10`}>
                 {
                 showMenu ?

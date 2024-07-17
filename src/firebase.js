@@ -14,7 +14,8 @@ import {
   serverTimestamp,
   orderBy,
   Timestamp,
-  limit
+  limit,
+  QuerySnapshot
 } from "firebase/firestore"
 
 // Import the functions you need from the SDKs you need
@@ -35,23 +36,96 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app)
-export const auth = getAuth()
 
 // Initialize firestore references
-export const existingCatsCollection = collection(db, "existingCategories")
-export const categoriesCollection = collection(db, "categories")
-export const currentWorkoutList = collection(db, "currentWorkoutList")
-export const usersInDB = collection(db, "users")
-export const currentUserLoggedIn = collection(db, "currentUser")
+export const allTeamsCollection = collection(db, "teams")
 
-export async function registerAttendeeWithNewTeam(firstname, lastname, email, newTeamName) {
+export async function registerAttendeeWithNewTeam(firstname, lastname, email, teamName) {
+  const newTeamName = teamName.toLowerCase()
+  const teamCaptainName = `${firstname} ${lastname}`
+  try {
+    const newTeamDocRef = doc(allTeamsCollection, newTeamName)
 
+    // check and see if team already exists
+    const q = query(allTeamsCollection, where("teamName", "==", newTeamName))
+    const TeamQuerySnapshot = await getDocs(q)
+
+    if(!TeamQuerySnapshot.empty) {
+      alert("team name already exists.")
+      return
+    }
+
+    const q2 = query(allTeamsCollection, where("teamCaptainName", "==", teamCaptainName))
+    const TeamQuerySnapshot2 = await getDocs(q2)
+
+    if(!TeamQuerySnapshot2.empty) {
+      alert("you already created a team.")
+      return
+    }
+
+    // Add a new team document
+    await setDoc(newTeamDocRef, {
+      teamName: newTeamName,
+      teamCaptainName: teamCaptainName,
+      teamCaptain: true,
+      email: email
+    })
+    
+    // reference to the attendees subcollection
+    const teamMatesCollection = collection(newTeamDocRef, "teamMates")
+
+    // add member to team
+    await addDoc(teamMatesCollection, {
+      firstName: firstname,
+      lastName: lastname,
+      email: email
+    })
+
+    return true
+  } catch(error) {
+    console.error("error registering with new team: ", error)
+    return false
+  }
 }
 
 export async function registerAttendeeWithExistingTeam(firstname, lastname, email, teamOrSearchedName) {
+  try {
+    const teamRef = doc(allTeamsCollection, teamOrSearchedName)
+    const teamMatesCollectionRef = collection(teamRef, "teamMates")
 
+    const q = query(allTeamsCollection, where("email", "==", email))
+    const querySnapshot = await getDocs(q)
+
+    if(!querySnapshot.empty) {
+      alert("you are already assigned to a team.")
+      return
+    }
+
+    await addDoc(teamMatesCollectionRef, {
+      email: email,
+      firstName: firstname,
+      lastName: lastname
+    })
+    return true
+  } catch(error) {
+    console.error("error adding to team: ", error)
+    return false
+  }
 }
 
 export async function registerAsFreeAgent(firstname, lastname, email) {
 
+}
+
+export async function loadTeamsFromFirestore(teamsCollection) {
+  try {
+    const allTeamsQuerySnapshot = await getDocs(teamsCollection)
+    const teams = allTeamsQuerySnapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }))
+    return teams
+  } catch(error) {
+    console.error("error fetching teams: ", error)
+  }
 }

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { MagnifyingGlassIcon } from "@heroicons/react/24/solid"
-
+import { registerAttendeeWithExistingTeam, registerAttendeeWithNewTeam, loadTeamsFromFirestore, allTeamsCollection } from "../firebase"
 export default function SignUp() {
     const [formData, setFormData] = useState({
         firstname: "",
@@ -12,8 +12,11 @@ export default function SignUp() {
         searchQuery: "",
         freeAgent: false
     })
-    const [teams, setTeams] = useState({})
+    const [signUpSuccess, setSignUpSuccess] = useState(false)
+    const [failedSignup, setFailedSignup] = useState(false)
+    const [teams, setTeams] = useState([])
 
+    console.log(teams)
     console.log(formData)
     function handleChange(name, value) {
         setFormData(prev => ({
@@ -22,17 +25,79 @@ export default function SignUp() {
         }))
     }
 
-    // function handleSearchChange(name, value) {
-    //     setSearchQuery(prev => ({
-    //         ...prev,
-    //         [name]: value
-    //     }))
-    // }
+    async function loadTeamsData() {
+        try {
+            const data = await loadTeamsFromFirestore(allTeamsCollection)
+            setTeams(data)
+        } catch(error) {
+            console.error("error adding new data: ", error)
+        }
+    }
+
+    useEffect(() => {
+        loadTeamsData()
+    }, [])
+
+    function handleSubmit(e) {
+        e.preventDefault()
+        if(formData.selectOption === "create") {
+            registerAttendeeWithNewTeam(formData.firstname, formData.lastname, formData.email, formData.newTeamName)
+                .then((success) => {
+                    if(success) {
+                        setSignUpSuccess(true)
+                        setFailedSignup(false)
+                        loadTeamsData()
+                    }else {
+                        setFailedSignup(true)
+                        setSignUpSuccess(false)
+                    }
+                })
+                .catch((error) => {
+                    console.error("error registering: ", error)
+                })
+        } else (
+            console.log("create new team not selected")
+        )
+        if(formData.selectOption === "join") {
+            registerAttendeeWithExistingTeam(formData.firstname, formData.lastname, formData.email, formData.chosenTeam)
+            .then((success) => {
+                if(success) {
+                    setSignUpSuccess(true)
+                    setFailedSignup(false)
+                    loadTeamsData()
+                }else {
+                    setFailedSignup(true)
+                    setSignUpSuccess(false)
+                }
+            })
+            .catch((error) => {
+                console.error("error registering: ", error)
+            })
+        }
+    }
+
+    const successMessage =
+        <div className="text-green-500">
+            <p>Successfully Signed Up! You'll recieve an email shortly.</p>
+        </div>
+
+    const failedMessage =
+    <div className="text-red-500">
+        <p>Failed to sign up. Please try again later.</p>
+    </div>
+
+    const renderedTeams = teams.map(team => {
+        return (
+            <option key={team.id} value={team.teamName}>{team.teamName}</option>
+        )
+    })
 
     return (
         <div className="mt-32 p-4 text-center">
+            {signUpSuccess && successMessage}
+            {failedSignup && failedMessage }
             <h1>100 on The Hill Sign Up Form</h1>
-            <form className="border-2 flex flex-col p-4 gap-12 mt-12">
+            <form onSubmit={handleSubmit} className="border-2 flex flex-col p-4 gap-12 mt-12">
                 <div className="flex flex-col gap-8">
                     <legend>Personal Info</legend>
                     <div className="flex flex-col gap-4 w-3/4 m-auto">
@@ -81,8 +146,13 @@ export default function SignUp() {
                 {formData.selectOption === "join" &&
                 <div className="flex flex-col gap-8 w-3/4 m-auto">
                     <legend className="text-left">Join a Team</legend>
-                    <select className="border-2 rounded p-2 focus:shadow-inner">
+                    <select
+                        name="chosenTeam"
+                        onChange={e => handleChange(e.target.name, e.target.value)}
+                        className="border-2 rounded p-2 focus:shadow-inner"
+                    >
                         <option>-- select --</option>
+                        {renderedTeams}
                     </select>
                     <p>Or</p>
                     <div className="flex flex-col gap-4">
