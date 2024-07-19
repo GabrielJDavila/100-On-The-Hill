@@ -1,4 +1,4 @@
-import hothvid from "../assets/hothvid.MOV"
+
 import Nav from "./Nav"
 import { useState, useEffect } from "react"
 

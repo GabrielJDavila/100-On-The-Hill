@@ -7,7 +7,7 @@ export default {
     theme: {
       extend: {
         backgroundImage: {
-          'hero-background': "url('src/assets/img_fullgroup.JPG')",
+          'hero-background': "url('./img_fullgroup.JPG')",
         },
       },
     },
