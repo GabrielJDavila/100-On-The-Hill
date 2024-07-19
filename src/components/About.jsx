@@ -3,8 +3,8 @@ import { Link } from "react-router-dom"
 export default function About() {
     return (
         <section className="flex flex-col justify-center text-center">
-            <div className="flex flex-col md:flex-row items-center py-14 px-4 gap-4">
-                <div className="flex flex-col justify center text center md:w-1/2">
+            <div className="flex flex-col md:flex-row items-center py-14 lg:py-24 px-4 md:px-12 lg:px-24 gap-4 md:gap-24 m-auto">
+                <div className="flex flex-col justify center text center md:w-1/2 lg:max-w-4xl">
                     <h2 className="text-xl md:text-3xl mb-12 after:border-b-2 after:border-blue-400">What It Is</h2>
                     <p>Lorem ipsum nemo vir est qui mundum, not reddat meliorum. Fir rolium Plus Ultra. 
                         Lorem ipsum nemo vir est qui mundum, not reddat meliorum. Fir rolium Plus Ultra.
@@ -14,26 +14,47 @@ export default function About() {
                         Lorem ipsum nemo vir est qui mundum, not reddat meliorum. Fir rolium Plus Ultra.
                     </p>
                     
-                    <Link className="text-white bg-blue-400 p-3 rounded-xl mt-8 mb-4 mx-auto shadow-md hover:bg-blue-300 text-center w-3/6">
-                        Register
-                    </Link>
-                    <a href="https://www.jacksonchance.org/h4training/" className="text-black bg-yellow-400 p-3 rounded-xl mb-8 mx-auto shadow-md hover:bg-yellow-300 text-center w-3/6">Donate</a>
+                    <div className="flex flex-col md:flex-row items-center justify center my-8 gap-4">
+                        <Link className="text-white bg-blue-400 p-3 rounded-xl shadow-md hover:bg-blue-300 text-center w-3/6">
+                            Register
+                        </Link>
+                        <a
+                            href="https://www.jacksonchance.org/h4training/"
+                            target="_blank"
+                            className="text-black bg-yellow-400 p-3 rounded-xl shadow-md hover:bg-yellow-300 text-center w-3/6"
+                        >
+                            Donate
+                        </a>
+                    </div>
+                    
                 </div>
-                <img src="./img_running1.jpg" className="rounded w-full h-full md:w-1/2 md:h-1/2 my-4" />
+                <iframe
+                    className="w-full h-64 md:h-96 max-w-2xl"
+                    src="https://www.youtube.com/embed/bYU3WyJbsLg?si=giNTO0dq7zdyIUI1&rel=0"
+                    title="YouTube video player"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                ></iframe>
+                {/* <img src="./img_running1.jpg" className="rounded w-full h-full md:w-1/2 md:h-1/2 my-4" /> */}
             </div>
+
             <div className="bg-neutral-200 py-14 px-4">
                 <h2 className="text-xl md:text-3xl">How it Helps</h2>
-                <div>
-                    <img src="./jacksonchancelogo (1).png" className="w-44 my-8 mx-auto"/>
-                    <p>Lorem ipsum nemo vir est qui mundum, not reddat meliorum. Fir rolium Plus Ultra. 
-                    Lorem ipsum nemo vir est qui mundum, not reddat meliorum. Fir rolium Plus Ultra.</p>
+                <div className="flex flex-col md:flex-row justify-center items-center py-14 md:px-12 lg:px-24 gap-16 md:gap-24 m-auto">
+                    <div className="flex flex-col md:w-3/4 justify-center text-center gap-8 items-center lg:max-w-3xl">
+                        <img src="./jacksonchancelogo (1).png" className="w-44"/>
+                        <p>Lorem ipsum nemo vir est qui mundum, not reddat meliorum. Fir rolium Plus Ultra. 
+                        Lorem ipsum nemo vir est qui mundum, not reddat meliorum. Fir rolium Plus Ultra.</p>
+                    </div>
+                    
+                    {/* <div className="flex flex-col md:w-1/2 justify-center text-center gap-8 items-center lg:max-w-xl">
+                        <img src="./parking.png" className="w-32"/>
+                        <p>Lorem ipsum nemo vir est qui mundum, not reddat meliorum. Fir rolium Plus Ultra. 
+                        Lorem ipsum nemo vir est qui mundum, not reddat meliorum. Fir rolium Plus Ultra.</p>
+                    </div> */}
                 </div>
                 
-                <div className="flex flex-col w-full mx-auto my-16 justify-center gap-12 text-center items-center">
-                    <img src="./parking.png" className="w-32"/>
-                    <p>Lorem ipsum nemo vir est qui mundum, not reddat meliorum. Fir rolium Plus Ultra. 
-                Lorem ipsum nemo vir est qui mundum, not reddat meliorum. Fir rolium Plus Ultra.</p>
-                </div>
             </div>
         </section>
     )

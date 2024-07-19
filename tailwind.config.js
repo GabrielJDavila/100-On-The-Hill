@@ -9,6 +9,10 @@ export default {
         backgroundImage: {
           'hero-background': "url('/img_fullgroup.JPG')",
         },
+        height: {
+          '128': '32rem',
+          'half-screen': '50vh',
+        },
       },
     },
     plugins: [],
