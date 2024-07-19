@@ -113,8 +113,28 @@ export async function registerAttendeeWithExistingTeam(firstname, lastname, emai
   }
 }
 
-export async function registerAsFreeAgent(firstname, lastname, email) {
+export const freeAgentsCollection = collection(db, "freeAgents")
 
+export async function registerAsFreeAgent(firstname, lastname, email) {
+  try {
+    const q = query(freeAgentsCollection, where("email", "==", email))
+    const querySnapshot = await getDocs(q)
+
+    if(!querySnapshot.empty) {
+      alert("you are already registered.")
+      return
+    }
+
+    await addDoc(freeAgentsCollection, {
+      firstName: firstname,
+      lastName: lastname,
+      email: email
+    })
+    return true
+  } catch(error) {
+    console.error("error adding free angent: ", error)
+    return false
+  }
 }
 
 export async function loadTeamsFromFirestore(teamsCollection) {

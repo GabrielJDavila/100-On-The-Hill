@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { MagnifyingGlassIcon } from "@heroicons/react/24/solid"
-import { registerAttendeeWithExistingTeam, registerAttendeeWithNewTeam, loadTeamsFromFirestore, allTeamsCollection } from "../firebase"
+import { registerAttendeeWithExistingTeam, registerAttendeeWithNewTeam, loadTeamsFromFirestore, allTeamsCollection, freeAgentsCollection, registerAsFreeAgent } from "../firebase"
 export default function SignUp() {
     const [formData, setFormData] = useState({
         firstname: "",
@@ -72,6 +72,19 @@ export default function SignUp() {
             })
             .catch((error) => {
                 console.error("error registering: ", error)
+            })
+        }
+        if(formData.selectOption === "random") {
+            registerAsFreeAgent(formData.firstname, formData.lastname, formData.email)
+            .then((success) => {
+                if(success) {
+                    setSignUpSuccess(true)
+                    setFailedSignup(false)
+                    loadTeamsData()
+                }else {
+                    setFailedSignup(true)
+                    setSignUpSuccess(false)
+                }
             })
         }
     }
