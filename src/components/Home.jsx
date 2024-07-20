@@ -3,13 +3,15 @@ import About from "./About";
 import Sponsors from "./Sponors";
 import EventLocation from "./Map";
 import Nav from "./Nav";
+import Faqs from "./Faqs";
 
 export default function HomePage() {
     return (
         <main>
-            <Hero/>
-            <About/>
+            <Hero />
+            <About />
             <EventLocation />
+            <Faqs />
             <Sponsors />
         </main>
     )
