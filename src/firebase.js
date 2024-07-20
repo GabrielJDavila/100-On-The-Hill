@@ -78,7 +78,8 @@ export async function registerAttendeeWithNewTeam(firstname, lastname, email, te
     await addDoc(teamMatesCollection, {
       firstName: firstname,
       lastName: lastname,
-      email: email
+      email: email,
+      team: newTeamName
     })
 
     return true
@@ -104,7 +105,8 @@ export async function registerAttendeeWithExistingTeam(firstname, lastname, emai
     await addDoc(teamMatesCollectionRef, {
       email: email,
       firstName: firstname,
-      lastName: lastname
+      lastName: lastname,
+      team: teamRef.id
     })
     return true
   } catch(error) {
@@ -128,7 +130,8 @@ export async function registerAsFreeAgent(firstname, lastname, email) {
     await addDoc(freeAgentsCollection, {
       firstName: firstname,
       lastName: lastname,
-      email: email
+      email: email,
+      team: "no assigned team"
     })
     return true
   } catch(error) {
@@ -145,6 +148,41 @@ export async function loadTeamsFromFirestore(teamsCollection) {
       ...doc.data()
     }))
     return teams
+  } catch(error) {
+    console.error("error fetching teams: ", error)
+  }
+}
+
+export async function loadAttendeesFromFirestore(teamsCollection, searchQuery) {
+  try {
+    const allTeamsQuery = query(teamsCollection)
+    const teamsSnapshot = await getDocs(allTeamsQuery)
+    const attendees = []
+
+    for(const teamDoc of teamsSnapshot.docs) {
+      const teamDocRef = doc(teamsCollection, teamDoc.id)
+      const teamMatesRef = collection(teamDocRef, "teamMates")
+      const teamMatesQuery = query(teamMatesRef)
+      const teamMatesSnapshot = await getDocs(teamMatesQuery)
+
+      for(const userDoc of teamMatesSnapshot.docs) {
+       
+        if(
+          userDoc.data().firstName.toLowerCase().includes(searchQuery.toLowerCase()) | 
+          userDoc.data().lastName.toLowerCase().includes(searchQuery.toLowerCase())) {
+            
+            const userData = {
+                id: userDoc.id,
+                firstName: userDoc.data().firstName,
+                lastName: userDoc.data().lastName,
+                team: userDoc.data().team
+            }
+
+            attendees.push(userData)
+        }
+      }
+    }
+    return attendees
   } catch(error) {
     console.error("error fetching teams: ", error)
   }

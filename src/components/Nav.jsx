@@ -34,7 +34,13 @@ export default function Nav() {
             <Link to="/">
                 <img src="./1.png" className="w-16 mr-auto z-10"/>
             </Link>
-            
+            <a
+                href="https://www.jacksonchance.org/h4training/"
+                target="_blank"
+                className="text-black bg-yellow-400 p-3 rounded-xl shadow-md hover:bg-yellow-300 text-center w-36 ml-auto"
+            >
+                Donate
+            </a>
             <div className={`flex items-center gap-2 rounded-full text-white ${!showNavbarBG ? "bg-blue-400" : ""} ease-in-out duration-200 py-2 px-4 z-10`}>
                 {
                 showMenu ?
@@ -47,11 +53,11 @@ export default function Nav() {
             showMenu &&
             <ul className="absolute top-20 left-0 right-0 bg-sky-900 w-full text-center p-4 text-white ease-in-out duration-200">
                 <li className="p-2"><a>About</a></li>
+                <li className="p-2"><a>FAQs</a></li>
                 <li className="p-2"><a>Location</a></li>
                 <Link to="SignUp">
                     <li className="text-blue-300 border-2 rounded p-2 border-blue-300">Register</li>
                 </Link>
-                
             </ul>
             }
         </nav>

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { MagnifyingGlassIcon } from "@heroicons/react/24/solid"
-import { registerAttendeeWithExistingTeam, registerAttendeeWithNewTeam, loadTeamsFromFirestore, allTeamsCollection, freeAgentsCollection, registerAsFreeAgent } from "../firebase"
+import { registerAttendeeWithExistingTeam, registerAttendeeWithNewTeam, loadTeamsFromFirestore, allTeamsCollection, freeAgentsCollection, registerAsFreeAgent, loadAttendeesFromFirestore } from "../firebase"
 export default function SignUp() {
     const [formData, setFormData] = useState({
         firstname: "",
@@ -15,9 +15,8 @@ export default function SignUp() {
     const [signUpSuccess, setSignUpSuccess] = useState(false)
     const [failedSignup, setFailedSignup] = useState(false)
     const [teams, setTeams] = useState([])
+    const [searchedData, setSearchedData] = useState()
 
-    console.log(teams)
-    console.log(formData)
     function handleChange(name, value) {
         setFormData(prev => ({
             ...prev,
@@ -34,9 +33,30 @@ export default function SignUp() {
         }
     }
 
+    async function loadSearchQuery() {
+        try {
+            const data = await loadAttendeesFromFirestore(allTeamsCollection, formData.searchQuery)
+            setSearchedData(data)
+        } catch(error) {
+            console.error("error retreiving query: ", error)
+        }
+    }
+
     useEffect(() => {
         loadTeamsData()
     }, [])
+
+    useEffect(() => {
+        if (formData.searchQuery) {
+            loadSearchQuery(formData.searchQuery)
+        } else {
+            setSearchedData([])
+            setFormData(prev => ({
+                ...prev,
+                chosenTeam: ""
+            }))
+        }
+    }, [formData.searchQuery])
 
     function handleSubmit(e) {
         e.preventDefault()
@@ -90,8 +110,15 @@ export default function SignUp() {
     }
 
     const successMessage =
-        <div className="text-green-500">
-            <p>Successfully Signed Up! You'll recieve an email shortly.</p>
+        <div className="text-green-500 flex flex-col justify-center text-center items-center mt-8">
+            <p className="text-xl font-bold">Successfully Signed Up!.</p>
+            <p className="text-xl font-bold">NOTE: SIGNING UP DOES NOT COMPLETE THE DONATION PROCESS.</p>
+            <p className="text-xl font-bold text-black mt-4">Please donate by clicking below!</p>
+            <a
+                href="https://www.jacksonchance.org/h4training/"
+                target="_blank"
+                className="text-black font-bold text-xl bg-yellow-400 p-3 rounded-xl shadow-md hover:bg-yellow-300 text-center w-32 mt-8"
+            >Donate</a>
         </div>
 
     const failedMessage =
@@ -105,12 +132,18 @@ export default function SignUp() {
         )
     })
 
+    const renderedParticipants = searchedData && searchedData.map((person, index) => (
+        <li key={index} onClick={() => handleChange("chosenTeam", person.team)} className="cursor-pointer p-2 hover:bg-gray-200">
+            {person.firstName} {person.lastName} | <strong>{person.team}</strong>
+        </li>
+    ))
+
     return (
         <div className="mt-32 p-4 text-center">
-            {signUpSuccess && successMessage}
-            {failedSignup && failedMessage }
             <h1>100 on The Hill Sign Up Form</h1>
-            <form onSubmit={handleSubmit} className="border-2 flex flex-col p-4 gap-12 mt-12">
+            {signUpSuccess && successMessage}
+            {failedSignup && failedMessage}
+            <form onSubmit={handleSubmit} className={`${signUpSuccess ? "hidden" : ""} border-2 flex flex-col p-4 gap-12 mt-12`}>
                 <div className="flex flex-col gap-8">
                     <legend>Personal Info</legend>
                     <div className="flex flex-col gap-4 w-3/4 m-auto">
@@ -180,6 +213,11 @@ export default function SignUp() {
                             />
                             <MagnifyingGlassIcon className="w-6 absolute top-3 right-3 text-neutral-400"/>
                         </div>
+                        {searchedData.length > 0 && (
+                            <ul className="border-2 rounded p-2 max-h-40 overflow-y-auto">
+                                {renderedParticipants}
+                            </ul>
+                        )}
                     </div>
                     
                 </div>
