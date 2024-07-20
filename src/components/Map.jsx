@@ -1,7 +1,7 @@
 
 export default function EventLocation() {
     return (
-        <section className="text-center">
+        <section id="location" className="text-center">
             <div className="flex flex-col md:flex-row items-center py-14 lg:py-24 px-4 md:px-12 lg:px-24 gap-8 md:gap-24 m-auto">
                 <div className="flex flex-col justify center text center md:w-1/2 lg:max-w-4xl">
                     <h2 className="text-xl md:text-3xl mb-12 after:border-b-2 after:border-blue-400">How to Get There</h2>

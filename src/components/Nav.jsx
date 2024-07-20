@@ -52,9 +52,9 @@ export default function Nav() {
             {
             showMenu &&
             <ul className="absolute top-20 left-0 right-0 bg-sky-900 w-full text-center p-4 text-white ease-in-out duration-200">
-                <li className="p-2"><a>About</a></li>
-                <li className="p-2"><a>FAQs</a></li>
-                <li className="p-2"><a>Location</a></li>
+                <li className="p-2"><a href="#about">About</a></li>
+                <li className="p-2"><a href="#faqs">FAQs</a></li>
+                <li className="p-2"><a href="#location">Location</a></li>
                 <Link to="SignUp">
                     <li className="text-blue-300 border-2 rounded p-2 border-blue-300">Register</li>
                 </Link>

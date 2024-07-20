@@ -4,7 +4,7 @@ export default function About() {
     return (
         <section className="flex flex-col justify-center text-center">
             <div className="flex flex-col md:flex-row items-center py-14 lg:py-24 px-4 md:px-12 lg:px-24 gap-4 md:gap-24 m-auto">
-                <div className="flex flex-col justify center text center md:w-1/2 lg:max-w-4xl">
+                <div id="about" className="flex flex-col justify center text center md:w-1/2 lg:max-w-4xl">
                     <h2 className="text-xl md:text-3xl mb-12 after:border-b-2 after:border-blue-400">What It Is</h2>
                     <p>We are excited to bring back the 100s ON THE HILL this year!
                     My wife and I spent long and stressful months with our twin sons in the NICU at Lurie’s Hospital. 
