@@ -184,7 +184,7 @@ export default function SignUp() {
                             <option>--- Select ---</option>
                             <option value="create">Create a team</option>
                             <option value="join">Join a team</option>
-                            <option value="random">Pick for me</option>
+                            <option value="random">Sign me up for any team</option>
                         </select>
                     </div>
                 </div>
@@ -234,6 +234,11 @@ export default function SignUp() {
                         placeholder="team name"
                         required
                     />
+                </div>
+                }
+                {formData.selectOption === "random" &&
+                <div>
+                    <p className="font-bold text-green-500 text-xl">* Team will be assigned on event day.</p>
                 </div>
                 }
                 <button className="bg-blue-400 text-white p-2 w-20 m-auto rounded shadow-md active:shadow-inner active:bg-blue-600">Submit</button>

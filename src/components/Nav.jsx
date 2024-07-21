@@ -1,12 +1,14 @@
 import { Bars3Icon, ChevronDownIcon, XMarkIcon } from "@heroicons/react/24/solid"
 import { useState, useEffect } from "react"
-import { Link } from "react-router-dom"
+import { Link, useLocation } from "react-router-dom"
 
 export default function Nav() {
     const [showNavbarBG, setShowNavbarBG] = useState(true)
     const [lastScrollY, setLastScrollY] = useState(0)
     const [showMenu, setShowMenu] = useState(false)
+    const location = useLocation()
 
+    const isHomePage = location.pathname === "/"
     const handleScroll = () => {
         const currentScrollY = window.scrollY
         if(currentScrollY > lastScrollY && currentScrollY > 50) {
