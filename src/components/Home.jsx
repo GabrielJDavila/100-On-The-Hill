@@ -4,6 +4,7 @@ import Sponsors from "./Sponors";
 import EventLocation from "./Map";
 import Nav from "./Nav";
 import Faqs from "./Faqs";
+import Footer from "./Footer";
 
 export default function HomePage() {
     return (
@@ -13,6 +14,7 @@ export default function HomePage() {
             <EventLocation />
             <Faqs />
             <Sponsors />
+            <Footer />
         </main>
     )
 }

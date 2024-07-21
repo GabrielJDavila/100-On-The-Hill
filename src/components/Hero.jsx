@@ -49,14 +49,14 @@ export default function Hero() {
     },[imagesLoaded])
 
     return (
-        <div className="w-full h-96 lg:h-[40rem] mt-8">
+        <div className="w-full h-96 lg:h-[40rem] mt-20">
             <div
                 className={`bg-transition w-full h-full bg-center bg-cover flex justify-center ease-in-out duration-200`}
                 style={{ backgroundImage: `url(${bgArray[arrIndex]})` }}
             >
-                <div className="bg-blue-400 flex flex-col justify-center items-center text-center w-full h-22 mt-auto">
-                    <p className="p-2 rounded text-2xl text-white font-bold mt-auto w-full text-center pt-4">Help families fighting in the NICU.</p>
-                    <p className="w-full text-white pb-4 font-bold text-xl">August 24th, 11:00 AM {year}</p>
+                <div className="bg-blue-400 flex flex-col justify-center items-center text-center w-full h-22 lg:h-44 mt-auto">
+                    <p className="p-2 rounded text-2xl text-white font-bold w-full text-center pt-4 lg:text-3xl">Help families fighting in the NICU.</p>
+                    <p className="w-full text-white pb-4 font-bold text-xl lg:text-2xl">August 24th, 11:00 AM {year}</p>
                 </div>
                 
             </div>

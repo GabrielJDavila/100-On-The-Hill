@@ -19,7 +19,7 @@ export default function Nav() {
 
     const handleScroll = () => {
         const currentScrollY = window.scrollY
-        if(currentScrollY > lastScrollY && currentScrollY > 50) {
+        if(currentScrollY > lastScrollY && currentScrollY > 150) {
             setShowNavbarBG(false)
             setShowMenu(false)
         } else {
@@ -42,7 +42,7 @@ export default function Nav() {
     return (
         <nav className={`fixed top-0 z-30 w-full ${showNavbarBG ? "bg-sky-800" : ""} ${!showNavbarBG ? "opacity-0" : "opacity-100"} ease-in-out duration-200 flex justify-between py-2 px-4 items-center`}>
             <Link to="/">
-                <img src="./1.png" className="w-20 mr-auto z-10"/>
+                <img src="./1.png" className="w-28 mr-auto z-10"/>
             </Link>
             <a
                 href="https://www.jacksonchance.org/h4training/"
