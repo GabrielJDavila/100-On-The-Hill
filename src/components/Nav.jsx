@@ -42,7 +42,7 @@ export default function Nav() {
     return (
         <nav className={`fixed top-0 z-30 w-full ${showNavbarBG ? "bg-sky-800" : ""} ${!showNavbarBG ? "opacity-0" : "opacity-100"} ease-in-out duration-200 flex justify-between py-2 px-4 items-center`}>
             <Link to="/">
-                <img src="./1.png" className="w-16 mr-auto z-10"/>
+                <img src="./1.png" className="w-20 mr-auto z-10"/>
             </Link>
             <a
                 href="https://www.jacksonchance.org/h4training/"
@@ -60,8 +60,8 @@ export default function Nav() {
                 }
             </div>
             {
-            showMenu && windowWidth > 768 &&
-            <ul className="absolute top-20 left-0 right-0 bg-sky-900 w-full text-center p-4 text-white ease-in-out duration-200">
+            showMenu && windowWidth < 768 &&
+            <ul className="absolute top-24 left-0 right-0 bg-sky-900 w-full text-center p-4 text-white ease-in-out duration-200">
                 <li className="p-2"><a href="/">Home</a></li>
                 <li className="p-2"><a href="/#about">About</a></li>
                 <li className="p-2"><a href="/#faqs">FAQs</a></li>
