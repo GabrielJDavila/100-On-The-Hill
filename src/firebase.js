@@ -96,9 +96,24 @@ export async function registerAttendeeWithExistingTeam(firstname, lastname, emai
 
     const q = query(allTeamsCollection, where("email", "==", email))
     const querySnapshot = await getDocs(q)
-
     if(!querySnapshot.empty) {
       alert("you are already assigned to a team.")
+      return
+    }
+
+    const duplicateTeamMatesQuery = query(teamMatesCollectionRef, where("email", "==", email))
+    const emailSnapshot = await getDocs(duplicateTeamMatesQuery)
+    if(!emailSnapshot.empty) {
+      alert("A team member with this email already exists.")
+      return
+    }
+
+    const teamMatesQuery = query(teamMatesCollectionRef)
+    const teamMatesSnapshot = await getDocs(teamMatesQuery)
+    const teamMatesCount = teamMatesSnapshot.docs.length
+
+    if(teamMatesCount >= 20) {
+      alert("This team is already full.")
       return
     }
 
@@ -108,6 +123,7 @@ export async function registerAttendeeWithExistingTeam(firstname, lastname, emai
       lastName: lastname,
       team: teamRef.id
     })
+    
     return true
   } catch(error) {
     console.error("error adding to team: ", error)

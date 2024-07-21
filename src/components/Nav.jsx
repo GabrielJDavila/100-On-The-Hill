@@ -9,7 +9,7 @@ export default function Nav() {
     const location = useLocation()
     const isHomePage = location.pathname === "/"
     const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-    console.log(windowWidth)
+    
     useEffect(() => {
         const handleResize = () => setWindowWidth(window.innerWidth);
         window.addEventListener('resize', handleResize);
