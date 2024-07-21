@@ -79,7 +79,8 @@ export async function registerAttendeeWithNewTeam(firstname, lastname, email, te
       firstName: firstname,
       lastName: lastname,
       email: email,
-      team: newTeamName
+      team: newTeamName,
+      teamCaptain: true
     })
 
     return true
@@ -123,7 +124,7 @@ export async function registerAttendeeWithExistingTeam(firstname, lastname, emai
       lastName: lastname,
       team: teamRef.id
     })
-    
+
     return true
   } catch(error) {
     console.error("error adding to team: ", error)
@@ -223,7 +224,8 @@ export async function loadAllAttendeesFromFirestore(teamsCollection, freeAgentsC
             id: userDoc.id,
             firstName: userDoc.data().firstName,
             lastName: userDoc.data().lastName,
-            team: userDoc.data().team
+            team: userDoc.data().team,
+            email: userDoc.data().email
           }
           attendees.push(userData)
         }
@@ -234,12 +236,42 @@ export async function loadAllAttendeesFromFirestore(teamsCollection, freeAgentsC
           id: freeAgentDoc.id,
           firstName: freeAgentDoc.data().firstName,
           lastName: freeAgentDoc.data().lastName,
-          team: freeAgentDoc.data().team
+          team: freeAgentDoc.data().team,
+          email: freeAgentDoc.data().email
         }
         attendees.push(userData)
       }
       return attendees   
   } catch(error) {
     console.error("error loading all attendees: ", error)
+  }
+}
+
+export async function loadAllTeams(teamsCollection) {
+  try {
+    const allTeamsQuerySnapshot = await getDocs(teamsCollection)
+    // let teams = allTeamsQuerySnapshot.docs.map(doc => ({
+    //   id: doc.id,
+    //   ...doc.data(),
+    //   teamCount: 0
+    // }))
+    let teams = []
+    for(const doc of allTeamsQuerySnapshot.docs) {
+      const teamData = doc.data()
+
+      const memberCollectionRef = collection(doc.ref, "teamMates")
+      const memberSnapshot = await getDocs(memberCollectionRef)
+
+      const teamCount = memberSnapshot.docs.length
+      
+      teams.push({
+        id: doc.id,
+        ...teamData,
+        teamCount: teamCount
+      })
+    }
+    return teams
+  } catch(error) {
+    console.error("error fetching teams: ", error)
   }
 }
