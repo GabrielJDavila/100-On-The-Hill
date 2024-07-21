@@ -9,7 +9,7 @@ export const faqsdata = [
     },
     {
         question: "Is this a family friendly event?",
-        answer: "Yes! Bring your kids or other family memebers. Everyone is welcome. If they are participating, have them complete the sign up form; if they are spectating, no need to sign up."
+        answer: "Yes! Bring your kids or other family members. Everyone is welcome. If they are participating, have them complete the sign up form; if they are spectating, no need to sign up."
     },
     {
         question: "Do I have to be a member of H4 Training?",

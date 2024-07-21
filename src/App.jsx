@@ -4,6 +4,7 @@ import Nav from "./components/Nav"
 import HomePage from "./components/Home"
 import Layout from "./components/Layout"
 import SignUp from "./components/SignUp"
+import CoachesDashboard from "./components/CoachesDashboard"
 
 function App() {
 
@@ -14,6 +15,8 @@ function App() {
           <Route index element={<HomePage/>}/>
 
           <Route path="SignUp" element={<SignUp/>} />
+
+          <Route path="CoachesDashboard" element={<CoachesDashboard/>} />
           </Route>
         </Routes>
         {/* <Nav />

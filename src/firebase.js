@@ -187,3 +187,43 @@ export async function loadAttendeesFromFirestore(teamsCollection, searchQuery) {
     console.error("error fetching teams: ", error)
   }
 }
+
+export async function loadAllAttendeesFromFirestore(teamsCollection, freeAgentsCollection) {
+  try {
+      const allTeamsQuery = query(teamsCollection)
+      const teamsSnapshot = await getDocs(allTeamsQuery)
+      const freeAgentsQuery = query(freeAgentsCollection)
+      const freeAgentsSnapshot = await getDocs(freeAgentsQuery)
+      const attendees = []
+  
+      for(const teamDoc of teamsSnapshot.docs) {
+        const teamDocRef = doc(teamsCollection, teamDoc.id)
+        const teamMatesRef = collection(teamDocRef, "teamMates")
+        const teamMatesQuery = query(teamMatesRef)
+        const teamMatesSnapshot = await getDocs(teamMatesQuery)
+  
+        for(const userDoc of teamMatesSnapshot.docs) {
+          const userData = {
+            id: userDoc.id,
+            firstName: userDoc.data().firstName,
+            lastName: userDoc.data().lastName,
+            team: userDoc.data().team
+          }
+          attendees.push(userData)
+        }
+      }
+
+      for(const freeAgentDoc of freeAgentsSnapshot.docs) {
+        const userData = {
+          id: freeAgentDoc.id,
+          firstName: freeAgentDoc.data().firstName,
+          lastName: freeAgentDoc.data().lastName,
+          team: freeAgentDoc.data().team
+        }
+        attendees.push(userData)
+      }
+      return attendees   
+  } catch(error) {
+    console.error("error loading all attendees: ", error)
+  }
+}

@@ -109,16 +109,34 @@ export default function SignUp() {
         }
     }
 
+    const getGoogleCalendarUrl = () => {
+        const eventTitle = "100 On The Hill"
+        const startDate = "20240824T160000Z" // UTC time for 11:00 AM CDT
+        const endDate = "20240824T173000Z" // UTC time for 12:30 PM CDT
+        const eventDetails = "Run the hill to help the Jackson Chance Foundation!"
+        const eventLocation = "1300 N West St, Wheaton, IL 60187"
+    
+        return `https://www.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(eventTitle)}&dates=${startDate}/${endDate}&details=${encodeURIComponent(eventDetails)}&location=${encodeURIComponent(eventLocation)}`;
+    };
+
     const successMessage =
         <div className="text-green-500 flex flex-col justify-center text-center items-center mt-8">
-            <p className="text-xl font-bold">Successfully Signed Up!.</p>
-            <p className="text-xl font-bold">NOTE: SIGNING UP DOES NOT COMPLETE THE DONATION PROCESS.</p>
+            <p className="text-xl font-bold">Successfully Signed Up!</p>
+            <p className="text-xl font-bold">* NOTE: SIGNING UP DOES NOT COMPLETE THE DONATION PROCESS. *</p>
             <p className="text-xl font-bold text-black mt-4">Please donate by clicking below!</p>
             <a
                 href="https://www.jacksonchance.org/h4training/"
                 target="_blank"
                 className="text-black font-bold text-xl bg-yellow-400 p-3 rounded-xl shadow-md hover:bg-yellow-300 text-center w-32 mt-8"
             >Donate</a>
+            <a
+                href={getGoogleCalendarUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-blue-400 text-white p-2 mt-4 inline-block rounded shadow-md hover:bg-blue-600"
+            >
+                Add to Calendar
+            </a>
         </div>
 
     const failedMessage =
@@ -184,7 +202,7 @@ export default function SignUp() {
                             <option>--- Select ---</option>
                             <option value="create">Create a team</option>
                             <option value="join">Join a team</option>
-                            <option value="random">Pick for me</option>
+                            <option value="random">Assign me to any team</option>
                         </select>
                     </div>
                 </div>
@@ -234,6 +252,11 @@ export default function SignUp() {
                         placeholder="team name"
                         required
                     />
+                </div>
+                }
+                {formData.selectOption === "random" &&
+                <div>
+                    <p className="font-bold text-green-500 text-xl">* NOTE: Your team will be assigned to you on the event day. *</p>
                 </div>
                 }
                 <button className="bg-blue-400 text-white p-2 w-20 m-auto rounded shadow-md active:shadow-inner active:bg-blue-600">Submit</button>

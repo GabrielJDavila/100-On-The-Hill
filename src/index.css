@@ -18,6 +18,11 @@ p, a {
   font-family: "Inter", sans-serif;
 }
 
+/* In your CSS file, e.g., styles.css */
+.bg-transition {
+  transition: background-image 1s ease-in-out;
+}
+
 button {
 
 }

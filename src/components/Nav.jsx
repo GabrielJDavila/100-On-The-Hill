@@ -1,11 +1,21 @@
 import { Bars3Icon, ChevronDownIcon, XMarkIcon } from "@heroicons/react/24/solid"
 import { useState, useEffect } from "react"
-import { Link } from "react-router-dom"
+import { Link, useLocation } from "react-router-dom"
 
 export default function Nav() {
     const [showNavbarBG, setShowNavbarBG] = useState(true)
     const [lastScrollY, setLastScrollY] = useState(0)
     const [showMenu, setShowMenu] = useState(false)
+    const location = useLocation()
+    const isHomePage = location.pathname === "/"
+    const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+    console.log(windowWidth)
+    useEffect(() => {
+        const handleResize = () => setWindowWidth(window.innerWidth);
+        window.addEventListener('resize', handleResize);
+        // Cleanup event listener on component unmount
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
 
     const handleScroll = () => {
         const currentScrollY = window.scrollY
@@ -41,7 +51,7 @@ export default function Nav() {
             >
                 Donate
             </a>
-            <div className={`flex items-center gap-2 rounded-full text-white ${!showNavbarBG ? "bg-blue-400" : ""} ease-in-out duration-200 py-2 px-4 z-10`}>
+            <div className={`flex items-center gap-2 rounded-full text-white ${!showNavbarBG ? "bg-blue-400" : ""} ease-in-out duration-200 py-2 px-4 z-10 md:hidden`}>
                 {
                 showMenu ?
                 <XMarkIcon onClick={handleClick} className="w-8 ml-left" />
@@ -50,11 +60,23 @@ export default function Nav() {
                 }
             </div>
             {
-            showMenu &&
+            showMenu && windowWidth > 768 &&
             <ul className="absolute top-20 left-0 right-0 bg-sky-900 w-full text-center p-4 text-white ease-in-out duration-200">
-                <li className="p-2"><a href="#about">About</a></li>
-                <li className="p-2"><a href="#faqs">FAQs</a></li>
-                <li className="p-2"><a href="#location">Location</a></li>
+                <li className="p-2"><a href="/">Home</a></li>
+                <li className="p-2"><a href="/#about">About</a></li>
+                <li className="p-2"><a href="/#faqs">FAQs</a></li>
+                <li className="p-2"><a href="/#location">Location</a></li>
+                <Link to="SignUp">
+                    <li className="text-blue-300 border-2 rounded p-2 border-blue-300">Register</li>
+                </Link>
+            </ul>
+            }
+            {windowWidth >= 768 &&
+            <ul className="flex flex-row justify-center items-center text-center p-4 text-white ease-in-out duration-200">
+                <li className="p-2"><a href="/">Home</a></li>
+                <li className="p-2"><a href="/#about">About</a></li>
+                <li className="p-2"><a href="/#faqs">FAQs</a></li>
+                <li className="p-2"><a href="/#location">Location</a></li>
                 <Link to="SignUp">
                     <li className="text-blue-300 border-2 rounded p-2 border-blue-300">Register</li>
                 </Link>

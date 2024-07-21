@@ -7,7 +7,10 @@ export default {
     theme: {
       extend: {
         backgroundImage: {
-          'hero-background': "url('/img_fullgroup.JPG')",
+          'hero1': "url('/img_fullgroup.JPG')",
+          'hero2': "url('/img_running1.jpg')",
+          'hero3': "url('/img_warmup.jpg')",
+          'hero4': "url('/img_running2.jpg')"
         },
         height: {
           '128': '32rem',
