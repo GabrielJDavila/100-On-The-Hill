@@ -19,8 +19,6 @@ function App() {
           <Route path="CoachesDashboard" element={<CoachesDashboard/>} />
           </Route>
         </Routes>
-        {/* <Nav />
-        <HomePage /> */}
     </BrowserRouter>
   )
 }

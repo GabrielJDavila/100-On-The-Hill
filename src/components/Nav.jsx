@@ -42,16 +42,17 @@ export default function Nav() {
     return (
         <nav className={`fixed top-0 z-30 w-full ${showNavbarBG ? "bg-sky-800" : ""} ${!showNavbarBG ? "opacity-0" : "opacity-100"} ease-in-out duration-200 flex justify-between py-2 px-4 items-center`}>
             <Link to="/">
-                <img src="./1.png" className="w-28 mr-auto z-10"/>
+                <img src="./1.png" className="w-20 mr-auto z-10"/>
             </Link>
             <a
                 href="https://www.jacksonchance.org/h4training/"
                 target="_blank"
-                className="text-black bg-yellow-400 p-3 rounded-xl shadow-md hover:bg-yellow-300 text-center w-36 ml-auto"
+                className="text-black bg-yellow-400 p-3 rounded-xl shadow-md hover:bg-yellow-300 text-center w-20 ml-auto"
             >
                 Donate
             </a>
-            <div className={`flex items-center gap-2 rounded-full text-white ${!showNavbarBG ? "bg-blue-400" : ""} ease-in-out duration-200 py-2 px-4 z-10 md:hidden`}>
+            <Link to="SignUp" className="text-white bg-sky-400 p-3 rounded-xl shadow-md hover:bg-sky-300 text-center w-20 ml-4">Register</Link>
+            <div className={`flex items-center gap-2 rounded-full text-white ${!showNavbarBG ? "bg-blue-400" : ""} ease-in-out duration-200 py-2 pl-4 pr-0 z-10 md:hidden`}>
                 {
                 showMenu ?
                 <XMarkIcon onClick={handleClick} className="w-8 ml-left" />
@@ -77,9 +78,9 @@ export default function Nav() {
                 <li className="p-2"><a href="/#about">About</a></li>
                 <li className="p-2"><a href="/#faqs">FAQs</a></li>
                 <li className="p-2"><a href="/#location">Location</a></li>
-                <Link to="SignUp">
+                {/* <Link to="SignUp">
                     <li className="text-blue-300 border-2 rounded p-2 border-blue-300">Register</li>
-                </Link>
+                </Link> */}
             </ul>
             }
         </nav>
