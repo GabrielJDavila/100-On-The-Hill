@@ -78,9 +78,9 @@ export default function Nav() {
                 <li className="p-2"><a href="/#about">About</a></li>
                 <li className="p-2"><a href="/#faqs">FAQs</a></li>
                 <li className="p-2"><a href="/#location">Location</a></li>
-                <Link to="CoachesDashboard">
+                {/* <Link to="CoachesDashboard">
                     <li className="text-blue-300 border-2 rounded p-2 border-blue-300">Dash</li>
-                </Link>
+                </Link> */}
             </ul>
             }
         </nav>
