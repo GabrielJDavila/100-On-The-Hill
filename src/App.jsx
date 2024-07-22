@@ -14,9 +14,9 @@ function App() {
           <Route path="/" element={<Layout/>}>
           <Route index element={<HomePage/>}/>
 
-          <Route path="SignUp" element={<SignUp/>} />
+          <Route path="/SignUp" element={<SignUp/>} />
 
-          <Route path="CoachesDashboard" element={<CoachesDashboard/>} />
+          <Route path="/CoachesDashboard" element={<CoachesDashboard/>} />
           </Route>
         </Routes>
     </BrowserRouter>
