@@ -1,5 +1,5 @@
 import { Bars3Icon, ChevronDownIcon, XMarkIcon } from "@heroicons/react/24/solid"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef, useCallback } from "react"
 import { Link, useLocation } from "react-router-dom"
 
 export default function Nav() {
@@ -7,7 +7,7 @@ export default function Nav() {
     const [lastScrollY, setLastScrollY] = useState(0)
     const [showMenu, setShowMenu] = useState(false)
     const location = useLocation()
-    const isHomePage = location.pathname === "/"
+    const menuRef = useRef()
     const [windowWidth, setWindowWidth] = useState(window.innerWidth);
     
     useEffect(() => {
@@ -31,13 +31,19 @@ export default function Nav() {
     const handleClick = () => {
         setShowMenu(prev => !prev)
     }
+
+    function closeMobileNav() {
+        setShowMenu(false)
+    }
+
     useEffect(() => {
         window.addEventListener("scroll", handleScroll)
-
+        
         return(() => {
             window.removeEventListener("scroll", handleScroll)
         })
     }, [lastScrollY])
+    
 
     return (
         <nav className={`fixed top-0 z-30 w-full ${showNavbarBG ? "bg-sky-800" : ""} ${!showNavbarBG ? "opacity-0" : "opacity-100"} ease-in-out duration-200 flex justify-between py-2 px-4 items-center`}>
@@ -51,7 +57,7 @@ export default function Nav() {
             >
                 Donate
             </a>
-            <Link to="SignUp" className="text-white bg-sky-400 p-3 rounded-xl shadow-md hover:bg-sky-300 text-center w-20 ml-4">Register</Link>
+            <Link to="SignUp" onClick={closeMobileNav} className="text-white bg-sky-400 p-3 rounded-xl shadow-md hover:bg-sky-300 text-center w-20 ml-4">Register</Link>
             <div className={`flex items-center gap-2 rounded-full text-white ${!showNavbarBG ? "bg-blue-400" : ""} ease-in-out duration-200 py-2 pl-4 pr-0 z-10 md:hidden`}>
                 {
                 showMenu ?
@@ -63,11 +69,11 @@ export default function Nav() {
             {
             showMenu && windowWidth < 768 &&
             <ul className="absolute top-24 left-0 right-0 bg-sky-900 w-full text-center p-4 text-white ease-in-out duration-200">
-                <li className="p-2"><a href="/">Home</a></li>
-                <li className="p-2"><a href="/#about">About</a></li>
-                <li className="p-2"><a href="/#faqs">FAQs</a></li>
-                <li className="p-2"><a href="/#location">Location</a></li>
-                <Link to="SignUp">
+                <li className="p-2"><a href="/" onClick={closeMobileNav}>Home</a></li>
+                <li className="p-2"><a href="/#about" onClick={closeMobileNav}>About</a></li>
+                <li className="p-2"><a href="/#faqs" onClick={closeMobileNav}>FAQs</a></li>
+                <li className="p-2"><a href="/#location" onClick={closeMobileNav}>Location</a></li>
+                <Link to="SignUp" onClick={closeMobileNav}>
                     <li className="text-blue-300 border-2 rounded p-2 border-blue-300">Register</li>
                 </Link>
             </ul>
