@@ -17,7 +17,7 @@ export default function Faqs() {
 
     const renderedFAQs = faqsdata.map((obj, index) => {
         return (
-            <div key={index} className="h-auto">
+            <div key={index} className="h-auto cursor-pointer">
                 <div className="flex justify-between items-center gap-8 border-b-2 border-gray-300 rounded py-4 px-2 shadow-sm" onClick={() => handleToggle(index)}>
                     <p className="text-left">{obj.question}</p>
                     {!toggle[index] ?

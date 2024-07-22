@@ -3,29 +3,34 @@ import { useState, useEffect } from "react"
 import { Link, useLocation } from "react-router-dom"
 
 export default function Footer() {
+    const [windowWidth, setWindowWidth] = useState(window.innerWidth)
+
+    useEffect(() => {
+        const handleResize = () => setWindowWidth(window.innerWidth)
+        window.addEventListener('resize', handleResize)
+        // Cleanup event listener on component unmount
+        return () => window.removeEventListener('resize', handleResize)
+    }, [])
 
     return (
-        <nav className="bg-sky-800 flex justify-between py-2 px-4 items-center hidden">
+        <footer className="flex flex-col justify-items items-center text center bg-sky-800 flex justify-between py-2 px-4 items-center">
             <Link to="/">
                 <img src="./1.png" className="w-28 mr-auto z-10"/>
             </Link>
-            <a
-                href="https://www.jacksonchance.org/h4training/"
-                target="_blank"
-                className="text-black bg-yellow-400 p-3 rounded-xl shadow-md hover:bg-yellow-300 text-center w-36 ml-auto"
-            >
-                Donate
-            </a>
-
-            <ul className="flex flex-row justify-center items-center text-center p-4 text-white ease-in-out duration-200">
+            
+            <ul className="flex flex-col md:flex-row flex-wrap justify-center items-center text-center p-4 text-white ease-in-out duration-200">
+                <li className="p-2"><a href="https://www.jacksonchance.org/h4training/" target="_blank">Donate</a></li>
                 <li className="p-2"><a href="/">Home</a></li>
                 <li className="p-2"><a href="/#about">About</a></li>
                 <li className="p-2"><a href="/#faqs">FAQs</a></li>
                 <li className="p-2"><a href="/#location">Location</a></li>
                 <Link to="SignUp">
-                    <li className="text-blue-300 border-2 rounded p-2 border-blue-300">Register</li>
+                    <li className="p-2">Register</li>
                 </Link>
             </ul>
-        </nav>
+            
+            <small><p className="text-white">&copy; 2023 100 on The Hill</p></small>
+            <a href="https://gabedavila.com/" target="_blank"><small>Made with ❤️ by Gabriel Davila</small></a>
+        </footer>
     )
 }

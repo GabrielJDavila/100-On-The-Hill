@@ -14,7 +14,6 @@ export default function HomePage() {
             <EventLocation />
             <Faqs />
             <Sponsors />
-            <Contact />
         </main>
     )
 }
