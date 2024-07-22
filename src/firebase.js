@@ -90,13 +90,20 @@ export async function registerAttendeeWithNewTeam(firstname, lastname, email, te
   }
 }
 
+function normalizeString(str) {
+  return str.normalize('NFKC').replace(/’/g, "'");
+}
+
 export async function registerAttendeeWithExistingTeam(firstname, lastname, email, teamOrSearchedName) {
   try {
+    const normalizedTeamName = normalizeString(teamOrSearchedName)
+
     const teamRef = doc(allTeamsCollection, teamOrSearchedName)
     const teamMatesCollectionRef = collection(teamRef, "teamMates")
 
     const q = query(allTeamsCollection, where("email", "==", email))
     const querySnapshot = await getDocs(q)
+
     if(!querySnapshot.empty) {
       alert("you are already assigned to a team.")
       return
@@ -113,7 +120,9 @@ export async function registerAttendeeWithExistingTeam(firstname, lastname, emai
     const teamMatesSnapshot = await getDocs(teamMatesQuery)
     const teamMatesCount = teamMatesSnapshot.docs.length
 
-    if(teamMatesCount >= 20) {
+    const maxTeamSize = normalizedTeamName === "megan's movers" ? 6 : 20
+
+    if(teamMatesCount >= maxTeamSize) {
       alert("This team is already full.")
       return
     }

@@ -12,6 +12,7 @@ export default function SignUp() {
         searchQuery: "",
         freeAgent: false
     })
+    console.log(formData)
     const [signUpSuccess, setSignUpSuccess] = useState(false)
     const [failedSignup, setFailedSignup] = useState(false)
     const [teams, setTeams] = useState([])

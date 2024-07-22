@@ -2,7 +2,7 @@ import { Outlet } from "react-router-dom";
 import Nav from "./Nav"
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import NewNav from "./NewNav";
+import Footer from "./Footer";
 
 export default function Layout() {
 
@@ -26,6 +26,7 @@ export default function Layout() {
         <div>
             <Nav />
             <Outlet />
+            <Footer />
         </div>
     )
 }
