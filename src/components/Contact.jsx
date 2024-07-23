@@ -13,11 +13,11 @@ export default function Contact() {
             <div className={`absolute top-0 right-2 bg-blue-400 ${showContact ? "flex": "hidden"} flex-col justify-center text-right p-4 rounded-xl shadow-md`}>
                 <div className="flex flex-row justify-center items-center text-center gap-4">
                     <EnvelopeIcon className="w-8 ml-auto" />
-                    <a href="mailto:hank@h4-training.com">hank@h4-training.com</a>
+                    <a href="mailto:hank@h4-training.com" className="">hank@h4-training.com</a>
                 </div>
                 <div className="flex flex-row justify-center items-center text-center gap-4">
                     <PhoneIcon className="w-8 ml-auto" />
-                    <a href="tel:+6302440536" className="">630-244-0536</a>
+                    <a href="tel:+16302440536">630-244-0536</a>
                 </div>
             </div>
             <div className="flex flex-row justify-center items-center bg-blue-400 ml-auto p-4 rounded-full shadow-md">
