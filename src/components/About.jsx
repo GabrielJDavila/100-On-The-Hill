@@ -53,7 +53,7 @@ export default function About() {
                 <h2 className="text-xl md:text-3xl">How it Helps</h2>
                 <div className="flex flex-col md:flex-row justify-center items-center py-14 md:px-12 lg:px-24 gap-16 md:gap-24 m-auto">
                     <div className="flex flex-col md:w-3/4 justify-center text-center gap-8 items-center lg:max-w-3xl">
-                        <img src="./jacksonchancelogo (1).png" className="w-44"/>
+                        <img src="./jacksonchancelogo (1).png" alt="Jackson Chance Foundation logo" className="w-44"/>
                         <p>NICU parking fees can cost more than $1,000 a month.
                         Jackson Chance Foundation partners with hospitals to provide complimentary parking passes to every family with a baby in the NICU.
                         They ensure that the financial burden of parking does not stand in the way of any parent being with their child.

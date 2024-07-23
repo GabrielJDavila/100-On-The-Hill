@@ -15,7 +15,7 @@ export default function Footer() {
     return (
         <footer className="flex flex-col justify-items items-center text center bg-sky-800 flex justify-between py-2 px-4 items-center">
             <Link to="/">
-                <img src="./1.png" className="w-28 mr-auto z-10"/>
+                <img src="./1.png" alt="100 on The Hill logo" className="w-28 mr-auto z-10 cursor-pointer"/>
             </Link>
             
             <ul className="flex flex-col md:flex-row flex-wrap justify-center items-center text-center p-4 text-white ease-in-out duration-200">
@@ -30,7 +30,7 @@ export default function Footer() {
             </ul>
             
             <small><p className="text-white">&copy; 2023 100 on The Hill</p></small>
-            <a href="https://gabedavila.com/" target="_blank"><small>Made with ❤️ by Gabriel Davila</small></a>
+            <a href="https://gabedavila.com/" target="_blank" className="text-white"><small>Made with ❤️ by Gabriel Davila</small></a>
         </footer>
     )
 }

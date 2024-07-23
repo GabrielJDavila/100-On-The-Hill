@@ -15,6 +15,7 @@ export default function EventLocation() {
                 </div>
                 <iframe
                     src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3239.465400138621!2d-88.1128984216474!3d41.87988873735619!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x880e54eb6524d29b%3A0xc868493e405d0703!2sNorthside%20Park!5e0!3m2!1sen!2sus!4v1720990352835!5m2!1sen!2sus"
+                    title="iframe of google maps location Northside Park 1300 N West St, Wheaton, IL 60187"
                     referrerPolicy="no-referrer-when-downgrade"
                     className="w-full h-96 md:h-96 max-w-2xl"
                     loading="lazy"
