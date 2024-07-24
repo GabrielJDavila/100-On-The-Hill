@@ -13,7 +13,7 @@ export default function Footer() {
     }, [])
 
     return (
-        <footer className="flex flex-col justify-items items-center text center bg-sky-800 flex justify-between py-2 px-4 items-center">
+        <footer className="flex flex-col justify-items items-center text center bg-sky-800 flex justify-between py-2 px-4 items-center mt-auto">
             <Link to="/">
                 <img src="./1.png" alt="100 on The Hill logo" className="w-28 mr-auto z-10 cursor-pointer"/>
             </Link>
@@ -28,6 +28,8 @@ export default function Footer() {
                     <li className="p-2">Register</li>
                 </Link>
             </ul>
+
+            <Link to="/CoachesDashboard" className="hidden" >Coaches Dashboard</Link>
             
             <small><p className="text-white">&copy; 2023 100 on The Hill</p></small>
             <a href="https://gabedavila.com/" target="_blank" className="text-white"><small>Made with ❤️ by Gabriel Davila</small></a>

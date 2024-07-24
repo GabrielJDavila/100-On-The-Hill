@@ -158,7 +158,7 @@ export default function SignUp() {
     ))
 
     return (
-        <div className="mt-32 p-4 text-center">
+        <div className="my-32 p-4 text-center max-w-3/4">
             <h1>100 on The Hill Sign Up Form</h1>
             {signUpSuccess && successMessage}
             {failedSignup && failedMessage}

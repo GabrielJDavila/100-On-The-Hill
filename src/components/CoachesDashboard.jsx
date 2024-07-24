@@ -42,7 +42,7 @@ export default function CoachesDashboard() {
     }) : ""
     
     return (
-        <div className="mt-32 flex flex-col justify-center text-center items-center p-4 gap-12">
+        <div className="my-32 flex flex-col justify-center text-center items-center p-4 gap-12">
             <div>
                 <h2>All Participants</h2>
                 <table className="min-w-full border-collapse">
