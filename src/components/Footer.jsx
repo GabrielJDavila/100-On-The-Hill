@@ -29,7 +29,7 @@ export default function Footer() {
                 </Link>
             </ul>
 
-            <Link to="/CoachesDashboard" className="hidden" >Coaches Dashboard</Link>
+            <Link to="/CoachesDashboard" className="" >Coaches Dashboard</Link>
             
             <small><p className="text-white">&copy; 2023 100 on The Hill</p></small>
             <a href="https://gabedavila.com/" target="_blank" className="text-white"><small>Made with ❤️ by Gabriel Davila</small></a>
