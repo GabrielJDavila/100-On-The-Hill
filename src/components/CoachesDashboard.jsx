@@ -5,7 +5,9 @@ export default function CoachesDashboard() {
     const[allAttendees, setAllAttendees] = useState()
     const[allTeams, setAllTeams] = useState()
 
-    console.log(allTeams)
+    useEffect(() => {
+        window.scrollTo(0, 0)
+    }, [])
 
     async function loadUserData() {
         try {

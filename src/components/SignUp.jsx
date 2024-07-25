@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import { MagnifyingGlassIcon } from "@heroicons/react/24/solid"
 import { registerAttendeeWithExistingTeam, registerAttendeeWithNewTeam, loadTeamsFromFirestore, allTeamsCollection, freeAgentsCollection, registerAsFreeAgent, loadAttendeesFromFirestore } from "../firebase"
+
 export default function SignUp() {
     const [formData, setFormData] = useState({
         firstname: "",
@@ -12,7 +13,7 @@ export default function SignUp() {
         searchQuery: "",
         freeAgent: false
     })
-    console.log(formData)
+    
     const [signUpSuccess, setSignUpSuccess] = useState(false)
     const [failedSignup, setFailedSignup] = useState(false)
     const [teams, setTeams] = useState([])
@@ -45,6 +46,10 @@ export default function SignUp() {
 
     useEffect(() => {
         loadTeamsData()
+    }, [])
+
+    useEffect(() => {
+        window.scrollTo(0, 0)
     }, [])
 
     useEffect(() => {
