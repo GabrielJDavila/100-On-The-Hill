@@ -147,7 +147,7 @@ export default function SignUp() {
 
     const failedMessage =
     <div className="text-red-500">
-        <p>Failed to sign up. Please try again later.</p>
+        <p>Failed to sign up. Please try again.</p>
     </div>
 
     const renderedTeams = teams.map(team => {
