@@ -20,7 +20,7 @@ p, a {
 
 /* In your CSS file, e.g., styles.css */
 .bg-transition {
-  transition: background-image 1s ease-in-out;
+  transition: background-image 1s ease-in-out, opacity 0.5s ease-in-out;
 }
 
 button {

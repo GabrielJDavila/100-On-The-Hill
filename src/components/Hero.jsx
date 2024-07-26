@@ -1,6 +1,10 @@
 
 import Nav from "./Nav"
 import { useState, useEffect } from "react"
+"/img_fullgroup.JPG"
+"/img_running1.jpg"
+"/img_warmup.jpg"
+"/img_running2.jpg"
 
 const bgArray = [
     "/img_fullgroup.JPG",
@@ -16,9 +20,9 @@ export default function Hero() {
 
     useEffect(() => {
         const preloadImages = async () => {
-            const promises = bgArray.map(url => {
+            const promises = bgArray.map(image => {
                 const img = new Image()
-                img.src = url
+                img.src = image
 
                 return new Promise((resolve, reject) => {
                     img.onload = resolve
@@ -51,7 +55,7 @@ export default function Hero() {
     return (
         <div className="w-full h-96 lg:h-[40rem] mt-20">
             <div
-                className={`bg-transition w-full h-full bg-center bg-cover flex justify-center ease-in-out duration-200`}
+                className={`bg-transition w-full h-full bg-center bg-cover flex justify-center`}
                 style={{ backgroundImage: `url(${bgArray[arrIndex]})` }}
             >
                 <div className="bg-blue-400 flex flex-col justify-center items-center text-center w-full h-22 lg:h-44 mt-auto">
