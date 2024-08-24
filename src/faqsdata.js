@@ -21,6 +21,6 @@ export const faqsdata = [
     },
     {
         question: "Will there be refreshments?",
-        answer: "There will be snacks and refreshments, courtesy of our sponors Extract Juicery and Orgain."
+        answer: "There will be snacks and refreshments, courtesy of our sponors Extract Juicery, Orgain, and Jacob bars."
     },
 ]
