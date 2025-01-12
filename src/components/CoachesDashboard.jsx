@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { loadAllAttendeesFromFirestore, allTeamsCollection, freeAgentsCollection, loadAllTeams } from "../firebase";
+import axios from "axios";
 
 export default function CoachesDashboard() {
     const[allAttendees, setAllAttendees] = useState()
     const[allTeams, setAllTeams] = useState()
+    const [sqlDBData, setSqlDBData] = useState()
 
     useEffect(() => {
         window.scrollTo(0, 0)
@@ -22,6 +24,17 @@ export default function CoachesDashboard() {
 
     useEffect(() => {
         loadUserData()
+    }, [])
+
+    useEffect(() => {
+        axios.get('http://localhost:3000/api/data')
+            .then((response) => {
+                console.log(response.data)
+                setSqlDBData(response.data)
+            })
+            .catch(err => {
+                console.error('Error fetching data: ', err)
+            })
     }, [])
 
     const renderedData = allAttendees ? allAttendees.map((person, index) => {
