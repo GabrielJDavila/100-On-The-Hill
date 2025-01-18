@@ -14,15 +14,6 @@ app.use(express.json())
 app.get('/', (req, res) => {
     res.send('Hello World')
 })
-// const server = createServer((req, res) => {
-//     res.statusCode
-//     res.setHeader('Content-Type', 'text/plain')
-//     res.end('Hello World')
-// })
-
-// server.listen(port, hostname, () => {
-//     console.log(`Server running at http://${hostname}:${port}`)
-// })
 
 const pool = mysql.createPool({
     host: 'localhost',

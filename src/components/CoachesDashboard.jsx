@@ -17,6 +17,16 @@ export default function CoachesDashboard() {
             setAllAttendees(data)
             const teamData = await loadAllTeams(allTeamsCollection)
             setAllTeams(teamData)
+            const mysqlData = await axios.get('http://localhost:3000/api/data')
+            console.log(mysqlData.data)
+            setSqlDBData(mysqlData.data)
+            // .then((response) => {
+                // console.log(response.data)
+                // setSqlDBData(response.data)
+            // })
+            // .catch(err => {
+            //     console.error('Error fetching data: ', err)
+            // })
         } catch(error) {
             console.error("error retreiving data: ", error)
         }
@@ -26,16 +36,16 @@ export default function CoachesDashboard() {
         loadUserData()
     }, [])
 
-    useEffect(() => {
-        axios.get('http://localhost:3000/api/data')
-            .then((response) => {
-                console.log(response.data)
-                setSqlDBData(response.data)
-            })
-            .catch(err => {
-                console.error('Error fetching data: ', err)
-            })
-    }, [])
+    // useEffect(() => {
+    //     axios.get('http://localhost:3000/api/data')
+    //         .then((response) => {
+    //             console.log(response.data)
+    //             setSqlDBData(response.data)
+    //         })
+    //         .catch(err => {
+    //             console.error('Error fetching data: ', err)
+    //         })
+    // }, [])
 
     const renderedData = allAttendees ? allAttendees.map((person, index) => {
         return (
