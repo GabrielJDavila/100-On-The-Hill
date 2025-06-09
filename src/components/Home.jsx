@@ -1,4 +1,4 @@
-import Hero from "./Hero";
+import Gallery from "./Gallery";
 import About from "./About";
 import Sponsors from "./Sponors";
 import EventLocation from "./Map";
@@ -6,6 +6,7 @@ import Nav from "./Nav";
 import Faqs from "./Faqs";
 import Contact from "./Contact";
 import { useEffect } from "react";
+import Hero from "./Hero";
 
 export default function HomePage() {
 
@@ -14,10 +15,11 @@ export default function HomePage() {
     }, [])
     
     return (
-        <main>
+        <main className="h-vh">
             <Hero />
             <About />
             <EventLocation />
+            <Gallery />
             <Faqs />
             <Sponsors />
         </main>

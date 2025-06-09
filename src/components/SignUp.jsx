@@ -117,8 +117,8 @@ export default function SignUp() {
 
     const getGoogleCalendarUrl = () => {
         const eventTitle = "100 On The Hill"
-        const startDate = "20240824T160000Z" // UTC time for 11:00 AM CDT
-        const endDate = "20240824T173000Z" // UTC time for 12:30 PM CDT
+        const startDate = "20250816T150000Z" // UTC time for 11:00 AM CDT
+        const endDate = "20250816T163000Z" // UTC time for 12:30 PM CDT
         const eventDetails = "Run the hill to help the Jackson Chance Foundation!"
         const eventLocation = "1300 N West St, Wheaton, IL 60187"
     

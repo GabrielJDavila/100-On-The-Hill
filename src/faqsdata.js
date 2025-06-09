@@ -5,7 +5,7 @@ export const faqsdata = [
     },
     {
         question: "How long is the event?",
-        answer: "The event will last start at 11AM and run till about 12:30PM. You won't be running the entire time, you'll have teammates to help you!"
+        answer: "The event will start at 10AM and run till about 11 to 11:30 AM. You won't be running the entire time, you'll have teammates to help you!"
     },
     {
         question: "Is this a family friendly event?",
@@ -21,6 +21,6 @@ export const faqsdata = [
     },
     {
         question: "Will there be refreshments?",
-        answer: "There will be snacks and refreshments, courtesy of our sponors Extract Juicery, Orgain, and Jacob bars."
+        answer: "There will be snacks and refreshments, courtesy of our sponors Extract Juicery and Orgain."
     },
 ]

@@ -1,5 +1,4 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom"
-import Hero from "./components/Hero"
 import Nav from "./components/Nav"
 import HomePage from "./components/Home"
 import Layout from "./components/Layout"

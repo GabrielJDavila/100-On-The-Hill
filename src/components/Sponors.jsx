@@ -7,7 +7,6 @@ export default function Sponsors() {
                 <img src="./extractjuicerylogo.png" alt="Extract Juicery logo." className="w-auto h-20"/>
                 <img src="./janscologo2.png" alt="Jansco logo." className="w-auto h-20"/>
                 <img src="./h4logo.png" alt="H4 Training logo." className="w-auto h-20"/>
-                <img src="./Jacob_Logo_RGB_Gold.png" alt="Jacob bar logo." className="w-auto h-10"/>
             </div>
         </section>
     )
