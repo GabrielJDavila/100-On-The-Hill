@@ -40,7 +40,7 @@ export default function About() {
                 </div>
                 <iframe
                     className="w-full h-64 md:h-96 max-w-2xl"
-                    src="https://www.youtube.com/embed/bYU3WyJbsLg?si=giNTO0dq7zdyIUI1&rel=0"
+                    src="https://youtube.com/embed/tzb3dlATKB4?si=ByWmsVQdzJvzoRB3"
                     title="YouTube video player"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     referrerPolicy="strict-origin-when-cross-origin"
