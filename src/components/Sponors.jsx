@@ -5,6 +5,7 @@ export default function Sponsors() {
             <div className="flex flex-row flex-wrap justify-center items-center mt-12 gap-8 md:gap-20">
                 <img src="./orgainlogo (1).png" alt="Orgain logo." className="w-auto h-20"/>
                 <img src="./extractjuicerylogo.png" alt="Extract Juicery logo." className="w-auto h-20"/>
+                <img src="./ouac.jpg" alt="Once Upon a Coconut logo." className="w-auto h-20"/>
                 <img src="./janscologo2.png" alt="Jansco logo." className="w-auto h-20"/>
                 <img src="./h4logo.png" alt="H4 Training logo." className="w-auto h-20"/>
             </div>
