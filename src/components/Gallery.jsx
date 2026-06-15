@@ -11,7 +11,11 @@ const galleryArr = [
     "/largegroupfinish.jpg",
     "/taylor.jpg",
     "/kellygroup.jpg",
-    "img_warmup.jpg"
+    "img_warmup.jpg",
+    "/IMG_20260615_144141.jpg",
+    "/IMG_20260615_144144.jpg",
+    "/IMG_20260615_144145.jpg",
+    "/IMG_20260615_144150.jpg"
 ]
 
 export default function Gallery() {
@@ -52,7 +56,7 @@ export default function Gallery() {
                     <img
                         key={index}
                         src={img}
-                        className="w-96 h-96 object-cover rounded-xl shadow-xl rotate-[3deg]"
+                        className="w-96 h-96 object-cover rounded-xl shadow-xl rotate-[3deg] transition-transform duration-300 hover:scale-110"
                     />
                 ))}
             </div>

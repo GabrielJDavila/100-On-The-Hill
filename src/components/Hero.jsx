@@ -6,7 +6,7 @@ export default function Hero() {
     return (
         <div className="w-full h-full mt-24">
             <img
-                src="/new100hilllogo.png"
+                src="/4th-Annual-100-ON-THE-HILL.png"
                 className="w-full h-full"
                 // style={{ backgroundImage: `url("/new100hilllogo.png")` }}
             />

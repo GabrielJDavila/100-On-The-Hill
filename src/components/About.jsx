@@ -6,7 +6,7 @@ export default function About() {
             <div className="flex flex-col md:flex-row items-center py-14 lg:py-24 px-4 md:px-12 lg:px-24 gap-4 md:gap-24 m-auto">
                 <div id="about" className="flex flex-col justify center text center md:w-1/2 lg:max-w-4xl">
                     <h2 className="text-xl md:text-3xl mb-12 after:border-b-2 after:border-blue-400">What It Is</h2>
-                    <p>We are excited to bring back the 100s ON THE HILL for year 3!
+                    <p>We are excited to bring back the 100s ON THE HILL for year 4!
                     My wife and I spent long and stressful months with our twin sons in the NICU at Lurie’s Hospital. 
                     Jackson Chance Foundation was an organization that provided us with free parking during our entire stay.
                     <br></br>
@@ -18,7 +18,7 @@ export default function About() {
                     This year our goal is to raise $25,000 for the Jackson Chance Foundation!
                     <br></br>
                     <br></br>
-                    Please help us and donate whatever you can. See you on the hill August 16th at 10am at Northside Park in Wheaton!
+                    Please help us and donate whatever you can. See you on the hill August 29th at 10am at Northside Park in Wheaton!
                     <br></br>
                     <br></br>
                     -Hank Ebeling
