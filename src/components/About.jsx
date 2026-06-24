@@ -15,7 +15,7 @@ export default function About() {
                     We knew once our journey in the NICU ended we would need to pay it forward and help other families by donating to this great foundation.
                     <br></br>
                     <br></br>
-                    This year our goal is to raise $25,000 for the Jackson Chance Foundation!
+                    This year our goal is to raise $30,000 for the Jackson Chance Foundation!
                     <br></br>
                     <br></br>
                     Please help us and donate whatever you can. See you on the hill August 29th at 10am at Northside Park in Wheaton!
@@ -40,7 +40,7 @@ export default function About() {
                 </div>
                 <iframe
                     className="w-full h-64 md:h-96 max-w-2xl"
-                    src="https://youtube.com/embed/tzb3dlATKB4?si=ByWmsVQdzJvzoRB3"
+                    src="https://www.youtube.com/embed/b0BINhLJQU4?feature=share"
                     title="YouTube video player"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     referrerPolicy="strict-origin-when-cross-origin"
