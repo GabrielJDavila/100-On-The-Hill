@@ -117,8 +117,8 @@ export default function SignUp() {
 
     const getGoogleCalendarUrl = () => {
         const eventTitle = "100 On The Hill"
-        const startDate = "20250816T150000Z" // UTC time for 11:00 AM CDT
-        const endDate = "20250816T163000Z" // UTC time for 12:30 PM CDT
+        const startDate = "20260829T150000Z" // UTC time for 11:00 AM CDT
+        const endDate = "20260829T163000Z" // UTC time for 12:30 PM CDT
         const eventDetails = "Run the hill to help the Jackson Chance Foundation!"
         const eventLocation = "1300 N West St, Wheaton, IL 60187"
     
@@ -131,7 +131,7 @@ export default function SignUp() {
             <p className="text-xl font-bold">* NOTE: SIGNING UP DOES NOT COMPLETE THE DONATION PROCESS. *</p>
             <p className="text-xl font-bold text-black mt-4">Please donate by clicking below!</p>
             <a
-                href="https://www.jacksonchance.org/h4training/"
+                href="https://events.handbid.com/lp/create-your-own-fundraiser/pages/h4training"
                 target="_blank"
                 className="text-black font-bold text-xl bg-yellow-400 p-3 rounded-xl shadow-md hover:bg-yellow-300 text-center w-32 mt-8"
             >Donate</a>
