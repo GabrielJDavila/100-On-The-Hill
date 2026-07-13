@@ -18,6 +18,7 @@ export default function SignUp() {
     const [failedSignup, setFailedSignup] = useState(false)
     const [teams, setTeams] = useState([])
     const [searchedData, setSearchedData] = useState()
+    const donationURL = "https://events.handbid.com/lp/create-your-own-fundraiser/pages/h4training"
 
     function handleChange(name, value) {
         setFormData(prev => ({
@@ -63,6 +64,19 @@ export default function SignUp() {
             }))
         }
     }, [formData.searchQuery])
+
+    useEffect(() => {
+        if (!signUpSuccess) return
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+        const timer = setTimeout(() => {
+            window.location.assign(donationURL)
+        }, 3000)
+    }, [signUpSuccess])
 
     function handleSubmit(e) {
         e.preventDefault()
@@ -127,22 +141,22 @@ export default function SignUp() {
 
     const successMessage =
         <div className="text-green-500 flex flex-col justify-center text-center items-center mt-8">
-            <p className="text-xl font-bold">Successfully Signed Up!</p>
-            <p className="text-xl font-bold">* NOTE: SIGNING UP DOES NOT COMPLETE THE DONATION PROCESS. *</p>
-            <p className="text-xl font-bold text-black mt-4">Please donate by clicking below!</p>
+            <p className="text-xl font-bold">Registration Complete!</p>
+            <p className="text-xl font-bold">* The next step is completing your donation. *</p>
+            <p className="text-xl font-bold text-black mt-4">You will be taken to the secure donation page in a few seconds...</p>
             <a
                 href="https://events.handbid.com/lp/create-your-own-fundraiser/pages/h4training"
                 target="_blank"
                 className="text-black font-bold text-xl bg-yellow-400 p-3 rounded-xl shadow-md hover:bg-yellow-300 text-center w-32 mt-8"
-            >Donate</a>
-            <a
+            >Continue Now</a>
+            {/* <a
                 href={getGoogleCalendarUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-blue-400 text-white p-2 mt-4 inline-block rounded shadow-md hover:bg-blue-600"
             >
                 Add to Calendar
-            </a>
+            </a> */}
         </div>
 
     const failedMessage =
