@@ -51,7 +51,7 @@ export default function Nav() {
                 <img src="./1.png" alt="100 on The Hill logo" className="w-20 mr-auto z-10 cursor-pointer"/>
             </Link>
             <a
-                href="https://www.jacksonchance.org/h4training/"
+                href="https://events.handbid.com/lp/create-your-own-fundraiser/pages/h4training"
                 target="_blank"
                 className="text-black bg-yellow-400 p-3 rounded-xl shadow-md hover:bg-yellow-300 text-center w-20 ml-auto"
             >
