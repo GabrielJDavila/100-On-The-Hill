@@ -29,7 +29,7 @@ export default function About() {
                             Register
                         </Link>
                         <a
-                            href="https://www.jacksonchance.org/h4training/"
+                            href="https://events.handbid.com/lp/create-your-own-fundraiser/pages/h4training"
                             target="_blank"
                             className="text-black bg-yellow-400 p-3 rounded-xl shadow-md hover:bg-yellow-300 text-center w-3/6"
                         >
