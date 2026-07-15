@@ -19,7 +19,7 @@ export default function Footer() {
             </Link>
             
             <ul className="flex flex-col md:flex-row flex-wrap justify-center items-center text-center p-4 text-white ease-in-out duration-200">
-                <li className="p-2"><a href="https://www.jacksonchance.org/h4training/" target="_blank">Donate</a></li>
+                <li className="p-2"><a href="https://events.handbid.com/lp/create-your-own-fundraiser/pages/h4training" target="_blank">Donate</a></li>
                 <li className="p-2"><a href="/">Home</a></li>
                 <li className="p-2"><a href="/#about">About</a></li>
                 <li className="p-2"><a href="/#faqs">FAQs</a></li>
