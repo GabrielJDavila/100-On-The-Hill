@@ -495,3 +495,32 @@ export async function loadAllTeams(teamsCollection) {
     console.error("error fetching teams: ", error)
   }
 }
+
+export async function removeDuplicates() {
+  const teamsSnapshot = await getDocs(collection(db, "teams"))
+    
+  for(const teamDoc of teamsSnapshot.docs) {
+    const teammatesRef = collection(db, "teams", teamDoc.id, "teamMates")
+
+    const teammatesSnapshot = await getDocs(teammatesRef)
+
+    const seen = new Set()
+
+    for(const teammateDoc of teammatesSnapshot.docs) {
+      const data = teammateDoc.data()
+      const email = data.email?.trim().toLowerCase()
+
+      if(!email) {
+        console.log("no email: ", teammateDoc.id)
+        continue
+      }
+      if(seen.has(email)) {
+        console.log("Deleting dupe ${teammateDoc.id} from team ${teamDoc.id}")
+        await deleteDoc(teammateDoc.ref)
+      } else {
+        seen.add(email)
+      }
+    }
+  }
+}
+removeDuplicates()
